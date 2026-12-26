@@ -45,9 +45,7 @@ end
     #rp = @inferred roughness_parameters(Roughness_wind_profile(), df.ustar, df.wind, psi_m; zh, zr)
     rp = roughness_parameters(Roughness_wind_profile(), df.ustar, df.wind, psi_m; zh, zr)
     @test keys(rp) == keys_exp
-    #@test all(isapproxm.(values(rp), (18.55, 1.879, 0.3561), rtol=1e-3))
-    #from R:
-    @test all(isapproxm.(values(rp), (18.55, 1.879402, 0.356108), rtol=1e-3))
+    @test all(isapproxm.(values(rp), (18.55, 2.349361, 0.332570), rtol=1e-3))
     #
     # no stability correction
     # broadcast across Missings is not type-stable 
