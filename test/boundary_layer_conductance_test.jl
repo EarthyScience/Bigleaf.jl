@@ -83,16 +83,16 @@ end
 @testset "compute_Gb Gb_Choudhury and Gb_Su" begin
     zh, zr, LAI = thal.zh, thal.zr, thal.LAI
     leafwidth=0.1
-    wind_zh = 2.1662688
+    wind_zh = 1.8723116569146692
     Gb_Choud = @inferred Gb_Choudhury(; leafwidth, LAI, wind_zh)
-    @test Gb_Choud ≈ 0.157 rtol=1e-2 # from R
+    @test Gb_Choud ≈ 0.146 rtol=1e-2
     Gbm = @inferred Gb_Choudhury(; leafwidth, LAI, wind_zh=missing)
     @test ismissing(Gbm)
     #
     Tair, pressure, ustar = values(tha48[1, SA[:Tair, :pressure, :ustar]])
     Dl=0.01; fc = (1-exp(-LAI/2)) 
     Gb_S = @inferred Gb_Su(Tair, pressure, ustar; wind_zh, Dl, fc)
-    @test Gb_S ≈ 0.185 rtol=1e-2 # from R
+    @test Gb_S ≈ 0.230 rtol=1e-2
     Gbm = @inferred Gb_Su(missing, pressure, ustar; wind_zh, Dl, fc)
     @test ismissing(Gbm)
     #
@@ -130,10 +130,10 @@ end
 @testset "compute_Gb Gb_Choudhury and Gb_Su Float32" begin
     zh, zr, LAI = thal.zh, thal.zr, thal.LAI
     leafwidth=0.1
-    wind_zh = 2.1662688f0
+    wind_zh = 1.8723117f0
     Gb_Choud = @inferred Gb_Choudhury(; leafwidth, LAI, wind_zh)
     @test typeof(Gb_Choud) == Float32
-    @test Gb_Choud ≈ 0.157 rtol=1e-2 # from R
+    @test Gb_Choud ≈ 0.146 rtol=1e-2
     Gbm = @inferred Gb_Choudhury(; leafwidth, LAI, wind_zh=missing)
     @test ismissing(Gbm)
     #
@@ -141,7 +141,7 @@ end
     Dl=0.01; fc = (1-exp(-LAI/2)) 
     Gb_S = @inferred Gb_Su(Tair, pressure, ustar; wind_zh, Dl, fc)
     @test typeof(Gb_S) == Float32
-    @test Gb_S ≈ 0.185 rtol=1e-2 # from R
+    @test Gb_S ≈ 0.230 rtol=1e-2
     Gbm = @inferred Gb_Su(missing, pressure, ustar; wind_zh, Dl, fc)
     @test ismissing(Gbm)
     Gbm = @inferred Gb_Su(Tair, pressure, missing; wind_zh, Dl, fc)

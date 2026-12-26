@@ -50,7 +50,7 @@ end
     @test Ram_r ≈ 6.31 rtol = 1/100 # TODO check with R
     Ram_p =  @inferred compute_Ram(
         ResistanceWindProfile(), ustar; zr, d, z0m, psi_h = df.psi_h[24])
-    @test Ram_p ≈ 5.41 rtol = 1/100 # TODO check with R
+    @test Ram_p ≈ 4.66 rtol = 1/100
     #
     #Gb_h, Gb_CO2 = compute_Gb!(df, Thom1972())[24, [:Gb_h, :Gb_CO2]]
     @inferred compute_Ram!(df, ResistanceWindZr())
@@ -130,8 +130,8 @@ end
     @test propertynames(df)[(end-9):end] == 
         SA[:Gb_h, :Rb_h, :kB_h, :Gb_CO2, :Ra_m, :Ga_m, :Ga_h, :Ra_h, :Ga_CO2, :z0h]
     # compare with R        
-    @test all(isapproxm.(df.Gb_h[1:3], (0.157, 0.15, 0.151), rtol = 1e-2))
-    @test all(isapproxm.(df.Ga_m[1:3], (0.0709, 0.0649, 0.0603), rtol = 1e-2))
+    @test all(isapproxm.(df.Gb_h[1:3], (0.146, 0.139, 0.140), rtol = 1e-2))
+    @test all(isapproxm.(df.Ga_m[1:3], (0.0764, 0.0700, 0.0648), rtol = 1e-2))
 end
 
 @testset "aerodynamic_conductance! Gb_Su" begin
@@ -145,7 +145,7 @@ end
     @test propertynames(df)[(end-9):end] == 
         SA[:Gb_h, :Rb_h, :kB_h, :Gb_CO2, :Ra_m, :Ga_m, :Ga_h, :Ra_h, :Ga_CO2, :z0h]
     # compare with R
-    @test all(isapproxm.(df.Gb_h[1:3], (0.202, 0.177, 0.167), rtol = 1e-2))
+    @test all(isapproxm.(df.Gb_h[1:3], (0.240, 0.221, 0.206), rtol = 1e-2))
     @test all(isapproxm.(df.Ga_m[1:3], (0.0693, 0.0538, 0.0507), rtol = 1e-2))
 end
 

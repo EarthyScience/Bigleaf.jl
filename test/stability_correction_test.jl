@@ -50,10 +50,10 @@ end
     @inferred stability_correction(first(zeta))
     df2 = DataFrame(stability_correction.(zeta))
     @test all(isapprox.(df2.psi_h, SA[2.431,2.197,1.881,1.386,0,-2.5], rtol=1e-3))
-    @test all(isapprox.(df2.psi_m, SA[2.275, 2.061, 1.772, 1.317, 0, -2.5], rtol=1e-3))
+    @test all(isapprox.(df2.psi_m, SA[1.495, 1.331, 1.116, 0.7934, 0, -2.5], rtol=1e-3))
     df2 = DataFrame(stability_correction.(zeta; stab_formulation=Businger1971()))                         
     @test all(isapprox.(df2.psi_h, SA[2.085, 1.862, 1.564, 1.106,0, -3.9], rtol=1e-3))
-    @test all(isapprox.(df2.psi_m, SA[2.418, 2.200, 1.904, 1.435,0, -3], rtol=1e-3))
+    @test all(isapprox.(df2.psi_m, SA[1.606, 1.437, 1.213, 0.8749, 0, -3], rtol=1e-3))
     #
     # https://bitbucket.org/juergenknauer/bigleaf/issues/8/logical-inconsistency-possible-bug-with
     resm = @inferred stability_correction(missing)

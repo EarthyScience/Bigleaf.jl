@@ -215,8 +215,8 @@ function stability_correction(zeta::FT; stab_formulation=Dyer1970()) where FT
     y_h::FT, y_m::FT = get_stability_coefs_unstable(stab_formulation, zeta)
     psi_h = 2 * log( (1 + y_h ) / 2)
     psi_m = 2 * log( (1 + y_m ) / 2) +
-                      log( ( 1 + y_m^2 ) / 2)
-                      -2 * atan(y_m) + pi/2
+                      log( ( 1 + y_m^2 ) / 2) -
+                      2 * atan(y_m) + FT(pi)/2
   end
   (;psi_h, psi_m)
 end 
